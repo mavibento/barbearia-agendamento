@@ -7,6 +7,9 @@ const servicosFallback = [
 
 const todosHorarios = ['09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30', '19:30'];
 
+// Detecta se está rodando online no GitHub Pages (sem servidor Node)
+const isStaticHosting = window.location.hostname.includes('github.io');
+
 let servicos = [];
 let agendaLocal = [];
 
@@ -25,11 +28,16 @@ dataInput.value = hojeISO;
 
 // 1. Carrega serviços
 async function carregarServicos() {
-    try {
-        const res = await fetch('/api/servicos');
-        servicos = res.ok ? await res.json() : servicosFallback;
-    } catch (e) {
+    if (isStaticHosting) {
         servicos = servicosFallback;
+    } else {
+        try {
+            const res = await fetch('/api/servicos');
+            if (!res.ok) throw new Error('API indisponível');
+            servicos = await res.json();
+        } catch (e) {
+            servicos = servicosFallback;
+        }
     }
 
     listaServicosEl.innerHTML = servicos.map(s => `
@@ -52,13 +60,20 @@ async function atualizarHorarios() {
     horarioSelecionadoInput.value = '';
 
     let ocupados = [];
-    try {
-        const res = await fetch(`/api/horarios-ocupados?barbeiro=${encodeURIComponent(barbeiro)}&data=${data}`);
-        if (res.ok) ocupados = await res.json();
-    } catch (e) {
+    if (isStaticHosting) {
         ocupados = agendaLocal
             .filter(a => a.barbeiro === barbeiro && a.data_raw === data)
             .map(a => a.horario);
+    } else {
+        try {
+            const res = await fetch(`/api/horarios-ocupados?barbeiro=${encodeURIComponent(barbeiro)}&data=${data}`);
+            if (!res.ok) throw new Error('API indisponível');
+            ocupados = await res.json();
+        } catch (e) {
+            ocupados = agendaLocal
+                .filter(a => a.barbeiro === barbeiro && a.data_raw === data)
+                .map(a => a.horario);
+        }
     }
 
     gradeHorarios.innerHTML = todosHorarios.map(hora => {
@@ -83,11 +98,16 @@ dataInput.addEventListener('change', atualizarHorarios);
 // 3. Carrega tabela da agenda confirmada
 async function carregarAgenda() {
     let lista = [];
-    try {
-        const res = await fetch('/api/agendamentos');
-        lista = res.ok ? await res.json() : agendaLocal;
-    } catch (e) {
+    if (isStaticHosting) {
         lista = agendaLocal;
+    } else {
+        try {
+            const res = await fetch('/api/agendamentos');
+            if (!res.ok) throw new Error('API indisponível');
+            lista = await res.json();
+        } catch (e) {
+            lista = agendaLocal;
+        }
     }
 
     if (lista.length === 0) {
@@ -124,21 +144,7 @@ document.getElementById('formAgendamento').addEventListener('submit', async (e) 
     const servico_id = Number(servicoSelect.value);
     const data_agendamento = dataInput.value;
 
-    try {
-        const res = await fetch('/api/agendamentos', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cliente_nome, cliente_whatsapp, barbeiro, servico_id, data_agendamento, horario })
-        });
-
-        const dados = await res.json();
-        if (!res.ok) {
-            alert(dados.erro || 'Erro ao agendar.');
-            await atualizarHorarios();
-            return;
-        }
-    } catch (err) {
-        // Fallback estático online
+    const adicionarNoFallback = () => {
         const servObj = servicos.find(s => s.id === servico_id);
         const partesData = data_agendamento.split('-');
         agendaLocal.unshift({
@@ -151,6 +157,27 @@ document.getElementById('formAgendamento').addEventListener('submit', async (e) 
             preco: servObj.preco,
             status: 'Confirmado'
         });
+    };
+
+    if (isStaticHosting) {
+        adicionarNoFallback();
+    } else {
+        try {
+            const res = await fetch('/api/agendamentos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cliente_nome, cliente_whatsapp, barbeiro, servico_id, data_agendamento, horario })
+            });
+
+            if (!res.ok) {
+                const dados = await res.json();
+                alert(dados.erro || 'Erro ao agendar.');
+                await atualizarHorarios();
+                return;
+            }
+        } catch (err) {
+            adicionarNoFallback();
+        }
     }
 
     alert(`Agendamento confirmado para ${horario}!`);
