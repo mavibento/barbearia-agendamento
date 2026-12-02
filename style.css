@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0f1115;
+    color: #f1f1f1;
+}
+
+header {
+    background-color: #161920;
+    border-bottom: 2px solid #d4af37;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #d4af37;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+.hero {
+    background: linear-gradient(rgba(15, 17, 21, 0.8), rgba(15, 17, 21, 0.95)),
+                url('https://unsplash.com') center/cover no-repeat;
+    padding: 5.5rem 1.5rem;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.15);
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    color: #bbb;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-gold {
+    display: inline-block;
+    background-color: #d4af37;
+    color: #111;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-gold:hover {
+    background-color: #e5c150;
+    transform: translateY(-2px);
+}
+
+.btn-full {
+    width: 100%;
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.9rem;
+    color: #d4af37;
+    margin-bottom: 0.5rem;
+}
+
+.section-sub {
+    text-align: center;
+    color: #999;
+    margin-bottom: 2rem;
+}
+
+/* Serviços */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+    margin-bottom: 4rem;
+}
+
+.servico-card {
+    background: #181b22;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.servico-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-4px);
+}
+
+.servico-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+}
+
+.servico-duracao {
+    color: #888;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+}
+
+.servico-preco {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #2ed573;
+}
+
+/* Formulário de Agendamento */
+.agendamento-section {
+    margin-bottom: 4rem;
+}
+
+.agendamento-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #181b22;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #2a2f3a;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ddd;
+    font-size: 0.92rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.75rem;
+    background: #222630;
+    border: 1px solid #363c4a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* Grade de Horários */
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 0.6rem;
+}
+
+.slot-btn {
+    padding: 0.65rem;
+    background: #222630;
+    border: 1px solid #3a4152;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.slot-btn:hover:not(:disabled) {
+    border-color: #d4af37;
+}
+
+.slot-btn.selected {
+    background: #d4af37;
+    color: #111;
+    border-color: #d4af37;
+}
+
+.slot-btn:disabled {
+    background: #14161b;
+    color: #555;
+    border-color: #222;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Tabela Agenda */
+.tabela-wrapper {
+    overflow-x: auto;
+    background: #181b22;
+    border-radius: 12px;
+    border: 1px solid #2a2f3a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid #262b36;
+    font-size: 0.92rem;
+}
+
+th {
+    background: #20242e;
+    color: #d4af37;
+}
+
+.status-ok {
+    background: rgba(46, 213, 115, 0.15);
+    color: #2ed573;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #12141a;
+    border-top: 1px solid #222;
+    color: #777;
+    font-size: 0.9rem;
+}

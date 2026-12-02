@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberTech | Agendamento Online de Barbearia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">💈 Barber<span>Tech</span></div>
+            <nav>
+                <a href="#servicos">Serviços</a>
+                <a href="#agendar">Agendar Horário</a>
+                <a href="#agenda">Agenda Confirmada</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">✂️ Estilo, precisão e pontualidade</span>
+            <h1>Agende seu horário sem filas e sem espera</h1>
+            <p>Escolha o serviço, seu barbeiro de preferência e garanta seu horário em poucos cliques.</p>
+            <a href="#agendar" class="btn-gold">Reservar Horário Agora</a>
+        </div>
+    </section>
+
+    <!-- Tabela de Serviços -->
+    <main class="container" id="servicos">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="servicos-grid" id="listaServicos">
+            <p>Carregando serviços...</p>
+        </div>
+
+        <!-- Formulário de Agendamento Inteligente -->
+        <section class="agendamento-section" id="agendar">
+            <h2 class="section-title">Marcar Horário 📅</h2>
+            <p class="section-sub">Horários já ocupados são bloqueados automaticamente no sistema</p>
+
+            <form class="agendamento-form" id="formAgendamento">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="servicoSelect">1. Escolha o Serviço:</label>
+                        <select id="servicoSelect" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="barbeiroSelect">2. Escolha o Profissional:</label>
+                        <select id="barbeiroSelect" required>
+                            <option value="Marcus (Master Barber)">Marcus (Master Barber)</option>
+                            <option value="Lucas (Especialista Degradê)">Lucas (Especialista Degradê)</option>
+                            <option value="Rafael (Barba & Navalha)">Rafael (Barba & Navalha)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataInput">3. Escolha a Data:</label>
+                    <input type="date" id="dataInput" required>
+                </div>
+
+                <div class="form-group">
+                    <label>4. Selecione um Horário Disponível:</label>
+                    <div class="horarios-grid" id="gradeHorarios"></div>
+                    <input type="hidden" id="horarioSelecionado" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clienteNome">Seu Nome:</label>
+                        <input type="text" id="clienteNome" placeholder="Ex: João Silva" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clienteWhatsapp">Seu WhatsApp:</label>
+                        <input type="tel" id="clienteWhatsapp" placeholder="Ex: 53991323945" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold btn-full">Confirmar Agendamento</button>
+            </form>
+        </section>
+
+        <!-- Painel da Agenda Confirmada -->
+        <section class="agenda-section" id="agenda">
+            <h2 class="section-title">Agenda Confirmada 📋</h2>
+            <p class="section-sub">Últimos horários registrados no banco de dados</p>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Cliente</th>
+                            <th>Profissional</th>
+                            <th>Serviço</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaAgenda">
+                        <tr><td colspan="7">Carregando agenda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BarberTech - Sistema de Agendamento Full Stack | Desenvolvido por Marcus Freitas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
